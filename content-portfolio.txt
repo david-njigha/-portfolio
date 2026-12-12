@@ -1,0 +1,362 @@
+MY DEVELOPER PORTFOLIO: THE DESIGN BRIEF
+==========================================
+This folder is a new project, not part of Mama's Kitchen.
+Keep it OUTSIDE your Mama's Kitchen folder. Rename it to
+"portfolio".
+
+You build it yourself, from an empty folder, like Mama's
+Kitchen in Week 1. In class we write all the HTML, then the
+CSS for sections 1 to 5 (tokens, page, buttons, nav, hero).
+The rest (sections 6 to 13) is your assignment.
+
+THE DESIGN: Portfolio Design.pdf, in this folder. Keep it open
+next to VS Code: every part of the page as a picture, with pink
+numbers and the sizes and colours beside them. Page 2 is the
+style guide, page 7 is the phone.
+
+The pictures are in images/:
+  me.jpg                a grey placeholder. Replace it with a
+                        square photo of you, SAME name (me.jpg)
+  mamas-kitchen.jpg     replace it with a screenshot of YOUR
+                        Mama's Kitchen home page (same name)
+  chop-calculator.jpg   projects coming later in the course
+  recipe-finder.jpg
+  naija-shop.jpg
+
+
+================================
+A. THE HTML, top to bottom
+================================
+Your own words go where it says (yours). Class names and ids
+must be exactly as written: the CSS and the links need them.
+
+  <head>       title: "Your Name | Web developer in Your City"
+               a description meta (one sentence about you)
+               fonts: Bricolage Grotesque 500, 700, 800 and
+               Inter 400, 500, 600 from Google Fonts
+               (the same way as Mama's fonts in Week 3)
+               the stylesheet: styles.css
+
+  <header class="nav">
+    <div class="container nav-inner">
+      a link to #top, class "logo", holding:
+        a span "logo-mark" with your first initial
+        a span "logo-text" with your first name
+      <nav class="nav-links"> with 4 links:
+        Work -> #work, Skills -> #skills,
+        About -> #about, Contact -> #contact
+
+  <main id="top">
+
+  1. The hero: <section class="hero">
+     <div class="container hero-inner">
+       <div class="hero-text">
+         <p class="status"> holding <span class="status-dot">
+            (empty) and "Open to work · Your City, Country"
+         <h1> "Hi, I'm (name). I build" then a span "highlight"
+            around the last words (yours)
+         <p class="hero-sub"> two sentences about you (yours)
+         <div class="hero-actions"> two links:
+            "See my work" -> #work, class "btn btn-primary"
+            "Say hello" -> #contact, class "btn btn-ghost"
+       <div class="hero-image"> holding images/me.jpg
+          (alt: "Portrait of (name)", width 800, height 800)
+
+  2. Work: <section class="section" id="work">
+     <div class="container">
+       <div class="section-head">
+         eyebrow "Selected work"
+         h2 "Projects I've built, and what's coming next."
+       <div class="projects"> holding 4 project cards
+
+     ONE project card (then copy it 3 times):
+       <a class="project"> with the link
+         <div class="project-cover"> holding the picture
+         <div class="project-body"> holding:
+           a span "tag tag-class" "Built in class"
+             (or "tag tag-soon" "Coming soon")
+           h3: the project name
+           p: one sentence
+           <div class="stack"> with a span "stack-pill" for each
+              tool: HTML, CSS, JS, React...
+
+     The 4 cards:
+       Mama's Kitchen   Built in class   your LIVE link
+                        "A restaurant website for Mama's Kitchen
+                        in Ikeja. Four pages, a menu, a booking
+                        form, and it works on any phone."
+                        HTML, CSS
+       Chop Calculator  Coming soon      link #work
+                        "Split a restaurant bill with friends:
+                        live totals, tips and service charge."
+                        HTML, CSS, JS
+       Recipe Finder    Coming soon      link #work
+                        "Search Nigerian recipes by name or
+                        category, and save your favourites."
+                        HTML, CSS, JS
+       Naija Shop       Coming soon      link #work
+                        "An online store with filters, a cart and
+                        a checkout. My first React app."
+                        React, CSS
+
+  3. Skills: <section class="section section-soft" id="skills">
+     container, section-head (eyebrow "What I use",
+     h2 "The tools I reach for."), then <ul class="skills">:
+     HTML, CSS, Flexbox, CSS Grid, Responsive design, Git,
+     GitHub, VS Code
+
+  4. About: <section class="section" id="about">
+     <div class="container about-grid">
+       a <div>: eyebrow "About", h2 (yours, one short line),
+         <p class="lede"> (yours), one more <p> (yours)
+       <aside class="currently">: eyebrow "Currently", then a
+         <ul> of 3 <li>, each starting with
+         <span class="currently-icon"> holding one emoji
+
+  5. Contact: <section class="section section-soft" id="contact">
+     <div class="container contact-grid">
+       a <div>: eyebrow "Say hello", h2 (yours),
+         <p class="lede"> (yours), then <div class="socials">:
+         one <a class="social"> per way to reach you (email,
+         Instagram, X, LinkedIn: only the ones you have).
+         Each holds <span class="social-mark"> (@, IG, X, in)
+         and a <span> with <small> (Email) and <strong>
+         (the address or handle).
+         Email links start with mailto:
+       <form class="contact-form"> with 3 <div class="field">:
+         Your name (text), Email (email),
+         What are you working on? (textarea, 4 rows)
+         each with a label, id, name, placeholder, required
+         then a <button type="submit"> "Send message →",
+         class "btn btn-primary btn-block"
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p> "© 2026 (name) · Built in (city)"
+      <p class="footer-links"> your social links
+
+
+================================
+1. DESIGN TOKENS (:root)
+================================
+  --bg             #fbf8f3   page background (warm off-white)
+  --surface        #ffffff   cards, white bands
+  --tint           #f1ecfe   light purple, behind pictures
+  --text           #16112b   headings and dark text
+  --muted          #5a5470   paragraphs
+  --border         #e7e2f0   thin lines
+  --border-strong  #d4cce3   the outline button
+  --brand          #6d4ae0   purple: buttons, links, the logo
+  --accent-tint    #fef3c7   the "Built in class" tag
+  --success        #047857   the green "open to work" dot
+  --radius         12px      buttons, social cards
+  --radius-lg      20px      project cards, boxes
+  --speed          0.2s      every transition
+
+  Your colour? Change --brand (and the purple rgba numbers in
+  the shadows, 109, 74, 224, to your colour's). Check that
+  white text is still easy to read on it.
+
+
+================================
+2. THE WHOLE PAGE
+================================
+  Everything      margin 0, padding 0, box-sizing border-box
+  html            smooth scrolling (the nav links glide)
+  body            background --bg, text --text, Inter, 17px,
+                  line-height 1.6
+  Images          display block, max-width 100%, height auto
+  Links           colour inherit (same as the text around
+                  them), no underline, colour fades (--speed)
+  h1, h2, h3      colour --text, Bricolage Grotesque, 700,
+                  line-height 1.08, letter-spacing -0.02em
+                  h1 2.4rem, h2 1.75rem, h3 1.15rem
+                  (from 768px: h1 3.75rem, h2 2.3rem)
+  Paragraphs      --muted
+  .container      max-width 1200px, centred, padding 0 18px
+                  (0 24px from 768px)
+  .eyebrow        inline-block, purple, 0.85rem, 600,
+                  uppercase, letter-spacing 1.5px, 14px below
+  .lede           1.1rem, max-width 540px, 16px below
+
+
+================================
+3. BUTTONS
+================================
+  .btn            inline-block, padding 13px 22px, 1px border
+                  (transparent), corners --radius, 0.98rem,
+                  600, centred text, pointer cursor.
+                  Smooth: transform, box-shadow,
+                  background-color, border-color
+  .btn-primary    purple background, white text
+                  hover: up 2px, shadow 0 10px 24px
+                  rgba(109, 74, 224, 0.35)
+  .btn-ghost      border --border-strong, text --text
+                  hover: border --text, background white
+  .btn-block      full width, font-family inherit (buttons
+                  don't take the page font by themselves)
+
+
+================================
+4. THE NAV
+================================
+  .nav            sticky at the top, z-index 50, background
+                  --bg, a thin line under it (--border)
+  .nav-inner      Flexbox: logo left, links right, centred up
+                  and down, 12px padding top and bottom
+  .logo           Flexbox, centred, 10px gap, bold
+  .logo-mark      a 32px purple square, corners 10px, white
+                  letter in the middle (Flexbox centring),
+                  Bricolage Grotesque, 800
+  .nav-links      hidden on phones (display: none).
+                  From 768px: Flexbox, 4px gap
+  Each nav link   padding 8px 14px, corners 100px (a pill),
+                  --muted, 0.95rem, 500
+                  hover: background --tint, text --text,
+                  both change smoothly
+
+
+================================
+5. THE HERO
+================================
+  .hero           padding 48px top, 40px bottom
+                  (80px and 72px from 768px)
+  .hero-inner     a GRID, gap 36px, centred up and down.
+                  From 768px: 2 columns, 1.1fr 1fr, gap 48px
+  .status         a pill: inline-flex, centred, 8px gap,
+                  padding 6px 14px, white, thin border,
+                  corners 100px, 0.85rem, 26px below
+  .status-dot     8px green circle that PULSES:
+                  @keyframes pulse: from scale 1 and fully
+                  visible, to scale 1.3 and opacity 0.6.
+                  2s, ease-in-out, infinite, alternate
+  h1 in the hero  24px below
+  .highlight      purple, italic
+  .hero-sub       1.05rem, max-width 500px, 32px below
+  .hero-actions   Flexbox, 12px gap. Phones: a column (one
+                  button under the other). From 768px: a row
+  The photo       full width, 340px tall (460px from 768px),
+                  cropped to fill (object-fit: cover),
+                  corners 24px, --tint behind it
+
+
+================================
+6. SECTIONS (assignment from here)
+================================
+  .section        padding 56px top and bottom (80px from 768px)
+  .section-soft   white background, a thin line above and below
+  .section-head   max-width 740px, 28px below (44px from 768px)
+
+
+================================
+7. PROJECTS
+================================
+  .projects       a GRID: as many columns as fit, each at least
+                  240px, sharing the space; gap 20px
+                  (four on a laptop, one on a phone)
+  .project        Flexbox column, overflow hidden, thin border,
+                  corners --radius-lg, white.
+                  Hover: up 4px, purple border, shadow
+                  0 20px 40px rgba(109, 74, 224, 0.12),
+                  all smooth
+  .project-cover  170px tall, overflow hidden, --tint
+  The picture     full width and height, cropped to fill.
+                  On card hover it grows to scale(1.03),
+                  smoothly (0.35s)
+  .project-body   Flexbox column, flex 1, gap 10px,
+                  padding 18px 18px 20px
+  Its paragraph   flex 1 (pushes the pills to the bottom),
+                  0.92rem, line-height 1.5
+  .tag            a small pill on its own line: align-self
+                  flex-start, padding 3px 10px, corners 100px,
+                  0.72rem, 700, uppercase, letter-spacing 0.4px
+  .tag-class      --accent-tint background, --text
+  .tag-soon       --tint background, purple text
+  .stack          Flexbox, wrap, 6px gap
+  .stack-pill     padding 2px 8px, thin border, corners 6px,
+                  --bg background, --muted, "Courier New",
+                  0.75rem
+
+
+================================
+8. SKILLS
+================================
+  .skills         Flexbox, wrap, 10px gap, no bullets
+  Each skill      Flexbox, centred, 8px gap, padding 10px 18px,
+                  thin border, corners 100px, --bg, 500.
+                  A purple dot before it: ::before, empty
+                  content, 6px circle.
+                  Hover: purple border, up 1px, smooth
+
+
+================================
+9. ABOUT
+================================
+  .about-grid     a GRID, gap 36px, items at the top.
+                  From 768px: 1.5fr 1fr, gap 60px
+  Its h2          20px below
+  Its paragraphs  max-width 580px, 1.05rem, 16px below
+  .currently      a white box: padding 20px, thin border,
+                  corners --radius-lg
+  Its list        no bullets. Each line: Flexbox, centred,
+                  14px gap, padding 10px 0, a thin line under it
+                  (not under the last one: li:last-child)
+  .currently-icon a 32px square, corners 10px, --tint,
+                  the emoji centred (Flexbox), never shrinks
+
+
+================================
+10. CONTACT
+================================
+  .contact-grid   a GRID, gap 36px, items at the top.
+                  From 768px: 1fr 1fr, gap 60px
+  Its h2          16px below
+  .socials        Flexbox column, 10px gap, 24px above
+  .social         Flexbox, centred, 14px gap, padding
+                  14px 18px, thin border, corners --radius,
+                  --bg. Hover: slides 4px to the RIGHT
+                  (translateX), purple border, smooth
+  .social-mark    a 40px square, corners 10px, --tint, purple,
+                  bold, the letters centred, never shrinks
+  .social small   on its own line, --muted, 0.8rem
+  .contact-form   padding 20px (28px from 768px), thin border,
+                  corners --radius-lg, --bg
+  .field          16px below
+  Labels          on their own line, 8px below, 0.85rem, 600
+  Boxes           full width, padding 13px 14px, thin border,
+                  corners 10px, white, font-family inherit,
+                  1rem. On focus: no outline, purple border,
+                  a soft purple ring: box-shadow
+                  0 0 0 4px rgba(109, 74, 224, 0.08)
+
+
+================================
+11. FOOTER
+================================
+  .footer         padding 28px 0, a thin line above
+  .footer-inner   Flexbox column, centred, 10px gap, 0.9rem.
+                  From 768px: a row, space-between
+  .footer-links   Flexbox, 20px gap; links purple on hover
+
+
+================================
+12. REDUCE MOTION
+================================
+  For people who turn on "reduce motion": no smooth
+  scrolling, no pulsing dot, no transitions on the buttons,
+  project cards and social cards
+
+
+================================
+13. PUT IT LIVE
+================================
+  Repository name   EXACTLY your-username.github.io
+                    (all lowercase), Public, no README
+  Push              git init, git add ., git commit,
+                    git branch -M main, git remote add origin
+                    (the link GitHub shows), git push -u origin main
+  Pages             Settings, Pages: Deploy from a branch,
+                    main, / (root), Save
+  Your link         https://your-username.github.io
